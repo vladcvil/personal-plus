@@ -105,13 +105,16 @@ class OrangeHrmUiTest {
     void searchEmployeeInPim() {
         loginAsAdmin();
         wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("a[href*='viewPimModule']"))).click();
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("oxd-loading-spinner")));
         wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.xpath("(//input[@placeholder='Type for hints...'])[1]"))).sendKeys("a");
-        driver.findElement(By.cssSelector("button[type='submit']")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("button[type='submit']"))).click();
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("oxd-loading-spinner")));
 
         WebElement recordsLabel = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//span[contains(text(), 'Record')]")));
-        assertTrue(recordsLabel.isDisplayed() && !recordsLabel.getText().contains("No Records Found"));
+                By.xpath("//span[contains(., 'Record')]")));
+        assertTrue(recordsLabel.isDisplayed() && !recordsLabel.getText().contains("No Records Found"),
+                "Очікувалися знайдені записи, отримано: " + recordsLabel.getText());
     }
 
     @Test
