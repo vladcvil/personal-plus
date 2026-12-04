@@ -43,6 +43,7 @@ public class LeaveCalculatorTest {
 
     
     // 1. Робочі дні між датами без вихідних (рядок 2 у таблиці)
+    // BUG-BL30-1: метод durationDays не враховує кінцеву дату (повертає 4 замість 5)
     @Test
     @DisplayName("BL-30: Робочі дні між датами без вихідних (норма)")
     public void durationDays_standardWorkWeek_returnsFiveDays() {
@@ -61,6 +62,7 @@ public class LeaveCalculatorTest {
     }
 
     // 3. Граничне значення: один і той самий робочий день (рядок 4 у таблиці)
+    // BUG-BL30-1: метод durationDays не враховує кінцеву дату (повертає 0 замість 1)
     @Test
     @DisplayName("BL-30: Граничне значення: один і той самий робочий день")
     public void durationDays_sameDay_returnsOneDay() {
@@ -68,17 +70,24 @@ public class LeaveCalculatorTest {
         assertEquals(1, calc.durationDays(sameDay, sameDay));
     }
 
-    // 4. Дата початку пізніша за кінець або null -> виняток (рядок 5 у таблиці)
+    // 4. Граничне порушення порядку дат: початок пізніше кінця -> виняток (рядок 5 у таблиці)
     @Test
-    @DisplayName("BL-30: Дата початку пізніша за кінець або null -> виняток")
-    public void durationDays_startAfterEndOrNull_throwsException() {
-        LocalDate start = LocalDate.of(2026, 9, 11);
+    @DisplayName("BL-30: Дата початку пізніша за дату завершення -> IllegalArgumentException")
+    public void durationDays_startAfterEnd_throwsException() {
+        LocalDate start = LocalDate.of(2026, 9, 8);
         LocalDate end = LocalDate.of(2026, 9, 7);
-
-        // Початок пізніше кінця має кидати IllegalArgumentException
         assertThrows(IllegalArgumentException.class, () -> calc.durationDays(start, end));
-        // Дата null має кидати IllegalArgumentException
-        assertThrows(IllegalArgumentException.class, () -> calc.durationDays(null, end));
+    }
+
+    // 5. Відсутня дата (null) -> виняток
+    @Test
+    @DisplayName("BL-30: Відсутня (null) дата початку або завершення -> IllegalArgumentException")
+    public void durationDays_nullDates_throwsException() {
+        LocalDate validDate = LocalDate.of(2026, 9, 7);
+        assertAll(
+            () -> assertThrows(IllegalArgumentException.class, () -> calc.durationDays(null, validDate)),
+            () -> assertThrows(IllegalArgumentException.class, () -> calc.durationDays(validDate, null))
+        );
     }
 
 
@@ -95,5 +104,3 @@ public class LeaveCalculatorTest {
         );
     }
 }
-
-
