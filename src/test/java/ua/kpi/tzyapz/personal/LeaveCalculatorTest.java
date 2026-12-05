@@ -1,41 +1,75 @@
 package ua.kpi.tzyapz.personal;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class LeaveCalculatorTest {
 
-    private final LeaveCalculator calc = new LeaveCalculator();
+    private LeaveCalculator calc;
 
-    // 1. Нарахування 2 дні за місяць (рядок 6 у таблиці)
-    @Test
-    public void calculateLeave_OneMonth_ReturnsTwoDays() {
-        assertEquals(2, calc.accrued(1));
+    @BeforeEach
+    void setUp() {
+        calc = new LeaveCalculator();
     }
 
-    // 2. Межа річного ліміту відпустки: максимум 24 дні (рядок 7 у таблиці)
-    @Test
-    public void calculateLeave_ExceedsYearlyLimit_ReturnsTwentyFour() {
-        // За 15 місяців має нарахувати максимум 24 дні (а не 30)
-        assertEquals(24, calc.accrued(15));
+
+    // 1. Нарахування 2 дні за місяць у межах річного ліміту (0, 1, межа - 1, межа)
+    @ParameterizedTest(name = "{0} міс. -> {1} дн.")
+    @CsvSource({
+        "0, 0",
+        "1, 2",
+        "11, 22",
+        "12, 24"
+    })
+    @DisplayName("BL-10: Нарахування відпустки в межах річного ліміту (0, 1, 11, 12 місяців)")
+    public void calculateLeave_WithinYearlyLimit_ReturnsExpectedDays(int monthsWorked, int expectedDays) {
+        assertEquals(expectedDays, calc.accrued(monthsWorked));
     }
 
-    // 3. Від'ємна кількість місяців -> виняток (рядок 8 у таблиці)
+    // 2. Перевищення річного ліміту відпустки: максимум 24 дні (межа + 1 = 13 та 15 місяців)
+    // BUG-BL10-1 (Issue #3): метод accrued() ігнорує ліміт MAX_ACCRUAL_PER_YEAR (24 дні) при monthsWorked > 12
+    @ParameterizedTest(name = "{0} міс. -> очікується ліміт {1} дн.")
+    @CsvSource({
+        "13, 24",
+        "15, 24"
+    })
+    @DisplayName("BL-10: Перевищення річного ліміту (13 і 15 місяців) обмежується 24 днями")
+    public void calculateLeave_ExceedsYearlyLimit_ReturnsTwentyFour(int monthsWorked, int expectedDays) {
+        assertEquals(expectedDays, calc.accrued(monthsWorked));
+    }
+
+    // 3. Від'ємна кількість місяців -> виняток
     @Test
+    @DisplayName("BL-10: Від'ємна кількість відпрацьованих місяців (-1) -> IllegalArgumentException")
     public void calculateLeave_NegativeMonths_ThrowsException() {
         assertThrows(IllegalArgumentException.class, () -> calc.accrued(-1));
     }
 
-    // 4. Перенесення невикористаних днів: не більше 5 (рядок 9 у таблиці)
-    @Test
-    public void transferUnusedLeave_ExceedsLimit_TransfersFiveDays() {
-        // Якщо залишилось 10 днів, перенестися має лише 5
-        assertEquals(5, calc.carryOver(10));
+    // 4. Перенесення невикористаних днів на межах ліміту 5 днів (0, межа - 1, межа, межа + 1, 10)
+    @ParameterizedTest(name = "{0} невикористаних дн. -> переноситься {1} дн.")
+    @CsvSource({
+        "0, 0",
+        "4, 4",
+        "5, 5",
+        "6, 5",
+        "10, 5"
+    })
+    @DisplayName("BL-20: Перенесення невикористаних днів на межах ліміту 5 днів (0, 4, 5, 6, 10)")
+    public void transferUnusedLeave_WithinAndExceedingLimit_ReturnsExpectedDays(int unusedDays, int expectedCarriedOver) {
+        assertEquals(expectedCarriedOver, calc.carryOver(unusedDays));
     }
 
-
+    // 5. Від'ємна кількість невикористаних днів -> виняток
+    @Test
+    @DisplayName("BL-20: Від'ємна кількість невикористаних днів (-1) -> IllegalArgumentException")
+    public void transferUnusedLeave_NegativeDays_ThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> calc.carryOver(-1));
+    }
 
 
 
