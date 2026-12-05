@@ -41,7 +41,7 @@ mvn clean test
 mvn test -Dtest='*Test'
 
 # Запустити лише UI-сценарії продукту «Персонал+» (знімає виключення тегу ui)
-mvn test -Dtest='*UiTest' -DexcludedGroups=none
+mvn test -Dtest=OrangeHrmUiTest -DexcludedGroups=none
 
 # Запустити всі тести проєкту (юніт + UI)
 mvn test -DexcludedGroups=none
@@ -96,9 +96,9 @@ personal-plus/
 
 ## Автори тестів та покриття (Спринт 4)
 
-| Тестовий клас / файл | Вимоги SRS / Кейси | Кількість тестів | Автор(и) |
+| Тестовий клас / файл | Вимоги SRS / Кейси | Кількість тест-методів | Автор(и) |
 | :--- | :--- | :---: | :--- |
-| `LeaveCalculatorTest` | `BL-10`, `BL-20` | 4 | Коломієць Софія (`@kolomiecarina206-ux`) |
+| `LeaveCalculatorTest` | `BL-10`, `BL-20` | 5 | Коломієць Софія (`@kolomiecarina206-ux`) |
 | `LeaveCalculatorTest` | `BL-30` | 5 | Цвілій Влада (`@vladcvil`) |
 | `LeaveCalculatorTest` | `BL-40` | 1 | Візгін Климент (`@KlymentVizghin`) |
 | `PayrollCalculatorTest` | `BL-50` | 3 | Візгін Климент (`@KlymentVizghin`) |
@@ -113,6 +113,6 @@ personal-plus/
 
 * **Трекер дефектів:** [GitHub Issues](https://github.com/vladcvil/personal-plus/issues) (дефекти модуля бізнес-логіки v1 маркуються міткою `module`).
 * **Модуль v1 (Спринт 4):**
-  * Юніт-набір (`mvn clean test`): `30 run / 22 passed / 8 failed / 0 errors` (усі 8 падінь — 6 закладених дефектів `BL-10`…`BL-80`).
+  * Юніт-набір (`mvn clean test`): `39 run / 30 passed / 9 failed / 0 errors` (усі 9 падінь — 6 закладених дефектів `BL-10`…`BL-80`).
   * UI-набір (`mvn test -Dtest=OrangeHrmUiTest -DexcludedGroups=none`): `8 run / 8 passed / 0 failed / 0 errors`.
 * **Навігація по досьє Спринта 4:** [Розділ «Автоматизація»](docs/sprint4/README.md) · [Протокол Surefire](docs/sprint4/surefire-summary.md) · [Матриця покриття](docs/sprint4/coverage-matrix.md) · [UI-сценарії](docs/sprint4/ui-scenarios.md) · [Акт аудиту](docs/sprint4/audit.md)
