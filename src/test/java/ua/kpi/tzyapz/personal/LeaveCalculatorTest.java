@@ -127,7 +127,6 @@ public class LeaveCalculatorTest {
 
 
 
-
     // BL-40: Перевірка можливості заявки: тривалість <= баланс
     @Test
     void canRequest_durationWithinAndExceedingBalance_returnsExpected() {
