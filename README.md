@@ -103,9 +103,9 @@ personal-plus/
 | `LeaveCalculatorTest` | `BL-40` | 1 | Візгін Климент (`@KlymentVizghin`) |
 | `PayrollCalculatorTest` | `BL-50` | 3 | Візгін Климент (`@KlymentVizghin`) |
 | `PayrollCalculatorTest` | `BL-60`, `BL-70` | 4 | Топалов Олександр (`@NewVexi`) |
-| `EmployeeValidatorTest` | `BL-80` | 4 | Блащак Петро (`@accnopl`) |
-| `ui/OrangeHrmUiTest` | `TC-01` … `TC-08` | 8 | Блащак Петро (`@accnopl`), опис локаторів — Візгін Климент (`@KlymentVizghin`), фікс `TC-05` — Цвілій Влада (`@vladcvil`) |
-| `selenium-ide/personal.side` | `TC-01`, `TC-02` | 2 | Блащак Петро (`@accnopl`) |
+| `EmployeeValidatorTest` | `BL-80` | 4 | Цвілій Влада (`@vladcvil`)|
+| `ui/OrangeHrmUiTest` | `TC-01` … `TC-08` | 8 | Цвілій Влада (`@vladcvil`), опис локаторів — Візгін Климент (`@KlymentVizghin`) |
+| `selenium-ide/personal.side` | `TC-01`, `TC-02` | 2 | Цвілій Влада (`@vladcvil`) |
 
 ---
 
