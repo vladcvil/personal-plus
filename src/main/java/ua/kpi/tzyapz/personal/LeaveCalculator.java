@@ -28,7 +28,7 @@ public final class LeaveCalculator {
         if (monthsWorked < 0) {
             throw new IllegalArgumentException("monthsWorked має бути >= 0");
         }
-        return monthsWorked * ACCRUAL_PER_MONTH;
+        return Math.min(monthsWorked * ACCRUAL_PER_MONTH, MAX_ACCRUAL_PER_YEAR);
     }
 
     /**
@@ -62,7 +62,7 @@ public final class LeaveCalculator {
             throw new IllegalArgumentException("Дата початку пізніша за дату завершення");
         }
         int days = 0;
-        for (LocalDate d = start; d.isBefore(end); d = d.plusDays(1)) {
+        for (LocalDate d = start; !d.isAfter(end); d = d.plusDays(1)) {
             if (isWorkingDay(d)) {
                 days++;
             }
@@ -78,7 +78,8 @@ public final class LeaveCalculator {
      * @return true, якщо заявку можна подати
      */
     public boolean canRequest(int balance, int duration) {
-        return duration >= 1 && duration <= balance;
+        int remaining = balance - duration;
+        return duration >= 1 && remaining > 0;
     }
 
     private static boolean isWorkingDay(LocalDate d) {

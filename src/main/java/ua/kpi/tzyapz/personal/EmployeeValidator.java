@@ -39,7 +39,7 @@ public final class EmployeeValidator {
         if (taxId == null || taxId.isEmpty()) {
             return false;
         }
-        return taxId.chars().allMatch(Character::isDigit) && taxId.length() <= TAX_ID_LENGTH;
+        return taxId.chars().allMatch(Character::isDigit) && taxId.length() == TAX_ID_LENGTH;
     }
 
     /**

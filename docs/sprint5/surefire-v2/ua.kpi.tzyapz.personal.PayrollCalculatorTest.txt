@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.personal.PayrollCalculatorTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.061 s <<< FAILURE! -- in ua.kpi.tzyapz.personal.PayrollCalculatorTest
+ua.kpi.tzyapz.personal.PayrollCalculatorTest.hourlyRate_standardAndBoundarySalaries_roundsCorrectly -- Time elapsed: 0.015 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Для окладу 25000 ставка має округлюватися вгору до 148.81 ==> expected: <148.81> but was: <148.80>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at ua.kpi.tzyapz.personal.PayrollCalculatorTest.hourlyRate_standardAndBoundarySalaries_roundsCorrectly(PayrollCalculatorTest.java:50)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+

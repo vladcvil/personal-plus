@@ -30,9 +30,9 @@ public final class PayrollCalculator {
      */
     public BigDecimal net(BigDecimal gross) {
         requireNonNegative(gross, "gross");
-        BigDecimal afterPit = gross.subtract(gross.multiply(PIT_RATE));
-        BigDecimal military = afterPit.multiply(MILITARY_RATE);
-        return afterPit.subtract(military).setScale(SCALE, RoundingMode.HALF_UP);
+        BigDecimal pit = gross.multiply(PIT_RATE);
+        BigDecimal military = gross.multiply(MILITARY_RATE);
+        return gross.subtract(pit).subtract(military).setScale(SCALE, RoundingMode.HALF_UP);
     }
 
     /**
