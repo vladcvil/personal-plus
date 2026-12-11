@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.personal.EmployeeValidatorTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.047 s <<< FAILURE! -- in ua.kpi.tzyapz.personal.EmployeeValidatorTest
+ua.kpi.tzyapz.personal.EmployeeValidatorTest.validate_underageEmployee_returnsAgeError -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Має бути зафіксована помилка AGE, оскільки повних 16 років ще немає ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at ua.kpi.tzyapz.personal.EmployeeValidatorTest.validate_underageEmployee_returnsAgeError(EmployeeValidatorTest.java:69)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+ua.kpi.tzyapz.personal.EmployeeValidatorTest.isValidTaxId_boundaryLengthsAndNonDigits_validated -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Код з 9 цифр повинен відхилятися ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at ua.kpi.tzyapz.personal.EmployeeValidatorTest.isValidTaxId_boundaryLengthsAndNonDigits_validated(EmployeeValidatorTest.java:41)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
